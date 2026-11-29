@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Genres</title>
+    <link rel="stylesheet" th:href="@{/catalogue.css}">
+  </head>
+  <body>
+    <nav th:replace="~{shared :: menu}"></nav>
+    <main>
+      <h1>Genres</h1>
+      <p>Add genres here before assigning them to books.</p>
+      <p th:if="${notice}" th:text="${notice}" role="status"></p>
+      <a th:href="@{/genres/form}">Add genre</a>
+      <p th:if="${items.isEmpty()}">No genres yet. Add a genre to organise your books.</p>
+      <div class="table-scroll" th:unless="${items.isEmpty()}" tabindex="0" role="region" aria-label="Genre list">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="item : ${items}">
+              <td th:text="${item.name}"></td>
+              <td>
+                <a th:href="@{/genres/form(name=${item.name})}">Edit</a>
+                <form method="post" th:action="@{/genres/delete}">
+                  <input type="hidden" name="name" th:value="${item.name}">
+                  <button type="submit" th:attr="aria-label=|Delete ${item.name}|">Delete</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

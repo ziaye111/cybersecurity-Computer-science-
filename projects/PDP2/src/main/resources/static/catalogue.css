@@ -1,0 +1,114 @@
+:root {
+    color-scheme: light;
+    background: #f7f7f1;
+    color: #20332f;
+    font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+    max-width: 68rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-bottom: 2px solid #54766a;
+    padding-bottom: .7rem;
+}
+
+a {
+    color: #14534c;
+}
+
+main {
+    background: #fff;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    margin-top: 1.5rem;
+    border: 1px solid #d9e1dc;
+    border-radius: .7rem;
+}
+
+h1 {
+    margin-top: 0;
+    font-family: Georgia, serif;
+    font-weight: 500;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: .6rem;
+    text-align: left;
+    border-bottom: 1px solid #c4d1cc;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+
+th {
+    background: #eff4ef;
+}
+
+td form {
+    display: inline-block;
+    margin: .2rem 0;
+}
+
+label {
+    display: block;
+    margin: 1rem 0;
+}
+
+label input, select {
+    display: block;
+    width: min(100%, 28rem);
+    padding: .4rem;
+    box-sizing: border-box;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    padding: .3rem .6rem;
+    color: #174139;
+    background: #edf4f0;
+    border: 1px solid #9eb6aa;
+    border-radius: .35rem;
+}
+
+button:hover {
+    background: #dce9e1;
+}
+
+:focus-visible {
+    outline: 3px solid #206abb;
+    outline-offset: 2px;
+}
+
+.table-scroll:focus-visible {
+    outline-offset: -3px;
+}
+
+[role="status"] {
+    background: #f3f6e8;
+    padding: .6rem 1rem;
+}
+
+@media (max-width: 40rem) {
+    table {
+        min-width: 32rem;
+    }
+}

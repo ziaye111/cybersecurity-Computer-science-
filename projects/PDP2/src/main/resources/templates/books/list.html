@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Books</title>
+    <link rel="stylesheet" th:href="@{/catalogue.css}">
+  </head>
+  <body>
+    <nav th:replace="~{shared :: menu}"></nav>
+    <main>
+      <h1>Books</h1>
+      <p>Keep track of the books in your catalogue.</p>
+      <p th:if="${notice}" th:text="${notice}" role="status"></p>
+      <a th:href="@{/books/form}">Add book</a>
+      <p th:if="${items.isEmpty()}">No books yet. Add a book to get started.</p>
+      <div class="table-scroll" th:unless="${items.isEmpty()}" tabindex="0" role="region" aria-label="Book list">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">Author</th>
+              <th scope="col">Genre</th>
+              <th scope="col">Publisher</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="item : ${items}">
+              <td th:text="${item.title}"></td>
+              <td th:text="${item.author}"></td>
+              <td th:text="${item.genre?.name ?: 'None'}"></td>
+              <td th:text="${item.publisher?.name ?: 'None'}"></td>
+              <td>
+                <a th:href="@{/books/form(id=${item.id})}">Edit</a>
+                <form method="post" th:action="@{/books/delete}">
+                  <input type="hidden" name="id" th:value="${item.id}">
+                  <button type="submit" th:attr="aria-label=|Delete ${item.title}|">Delete</button>
+                </form>
+                <form method="post" th:action="@{/books/suggest}">
+                  <input type="hidden" name="id" th:value="${item.id}">
+                  <button type="submit">Apply suggested genre</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

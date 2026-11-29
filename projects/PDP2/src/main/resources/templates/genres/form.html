@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Genre details</title>
+    <link rel="stylesheet" th:href="@{/catalogue.css}">
+  </head>
+  <body>
+    <nav th:replace="~{shared :: menu}"></nav>
+    <main>
+      <h1 th:text="${item == null ? 'Add genre' : 'Edit genre'}">Genre details</h1>
+      <p>If you rename a genre, the books using it get the new name too.</p>
+      <form method="post" th:action="@{/genres/save}">
+        <input th:if="${item != null}" type="hidden" name="previous" th:value="${item.name}">
+        <label>Name
+          <input name="name" maxlength="255" required th:value="${item?.name}">
+        </label>
+        <button type="submit">Save genre</button> <a th:href="@{/genres}">Cancel</a>
+      </form>
+    </main>
+  </body>
+</html>

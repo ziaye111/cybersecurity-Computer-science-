@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book details</title>
+    <link rel="stylesheet" th:href="@{/catalogue.css}">
+  </head>
+  <body>
+    <nav th:replace="~{shared :: menu}"></nav>
+    <main>
+      <h1 th:text="${item == null ? 'Add book' : 'Edit book'}">Book details</h1>
+      <p>Add the title and author. You can leave genre and publisher empty for now.</p>
+      <form method="post" th:action="@{/books/save}">
+        <input th:if="${item != null}" type="hidden" name="id" th:value="${item.id}">
+        <label>Title
+          <input name="title" maxlength="255" required th:value="${item?.title}">
+        </label>
+        <label>Author
+          <input name="author" maxlength="255" required th:value="${item?.author}">
+        </label>
+        <label>Genre
+          <select name="genre">
+            <option value="">None</option>
+            <option th:each="choice : ${genres}" th:value="${choice.name}" th:text="${choice.name}" th:selected="${choice.name == item?.genre?.name}"></option>
+          </select>
+        </label>
+        <label>Publisher
+          <select name="publisher">
+            <option value="">None</option>
+            <option th:each="choice : ${publishers}" th:value="${choice.id}" th:text="${choice.name}" th:selected="${choice.id == item?.publisher?.id}"></option>
+          </select>
+        </label>
+        <button type="submit">Save book</button> <a th:href="@{/books}">Cancel</a>
+      </form>
+    </main>
+  </body>
+</html>

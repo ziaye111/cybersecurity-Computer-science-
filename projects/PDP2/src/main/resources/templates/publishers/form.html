@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Publisher details</title>
+    <link rel="stylesheet" th:href="@{/catalogue.css}">
+  </head>
+  <body>
+    <nav th:replace="~{shared :: menu}"></nav>
+    <main>
+      <h1 th:text="${item == null ? 'Add publisher' : 'Edit publisher'}">Publisher details</h1>
+      <p>Add the publisher's name and address. Both are needed.</p>
+      <form method="post" th:action="@{/publishers/save}">
+        <input th:if="${item != null}" type="hidden" name="id" th:value="${item.id}">
+        <label>Name
+          <input name="name" maxlength="255" required th:value="${item?.name}">
+        </label>
+        <label>Address
+          <input name="address" maxlength="255" required th:value="${item?.address}">
+        </label>
+        <button type="submit">Save publisher</button> <a th:href="@{/publishers}">Cancel</a>
+      </form>
+    </main>
+  </body>
+</html>

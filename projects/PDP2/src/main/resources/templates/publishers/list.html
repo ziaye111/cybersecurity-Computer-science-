@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Publishers</title>
+    <link rel="stylesheet" th:href="@{/catalogue.css}">
+  </head>
+  <body>
+    <nav th:replace="~{shared :: menu}"></nav>
+    <main>
+      <h1>Publishers</h1>
+      <p>Manage publisher names and contact addresses.</p>
+      <p th:if="${notice}" th:text="${notice}" role="status"></p>
+      <a th:href="@{/publishers/form}">Add publisher</a>
+      <p th:if="${items.isEmpty()}">No publishers yet. Add a publisher to get started.</p>
+      <div class="table-scroll" th:unless="${items.isEmpty()}" tabindex="0" role="region" aria-label="Publisher list">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Address</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="item : ${items}">
+              <td th:text="${item.name}"></td>
+              <td th:text="${item.address}"></td>
+              <td>
+                <a th:href="@{/publishers/form(id=${item.id})}">Edit</a>
+                <form method="post" th:action="@{/publishers/delete}">
+                  <input type="hidden" name="id" th:value="${item.id}">
+                  <button type="submit" th:attr="aria-label=|Delete ${item.name}|">Delete</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

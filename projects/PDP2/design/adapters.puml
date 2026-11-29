@@ -1,0 +1,66 @@
+@startuml
+title Book catalogue - MVC, ports and adapters
+set namespaceSeparator none
+hide empty members
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam nodesep 20
+skinparam ranksep 45
+top to bottom direction
+
+package "Thymeleaf templates" {
+  class "books/list + form" as BookViews <<View>>
+  class "genres/list + form" as GenreViews <<View>>
+  class "publishers/list + form" as PublisherViews <<View>>
+}
+package "catalogue.web" {
+  class BookController <<Controller, driving adapter>>
+  class GenreController <<Controller, driving adapter>>
+  class PublisherController <<Controller, driving adapter>>
+}
+package "catalogue.core" <<application core>> {
+  interface Catalogue <<inbound port>>
+  class CatalogueService <<application core>>
+  interface BookRepository <<outbound port>>
+  interface GenreRepository <<outbound port>>
+  interface PublisherRepository <<outbound port>>
+  interface GenreClassifier <<outbound port>> {
+    +classify(title, author) : GenreSuggestion
+  }
+  class GenreSuggestion {
+    +name : String
+    +confidence : double
+  }
+}
+package "catalogue.storage" {
+  class JpaBooks <<driven adapter>>
+  class JpaGenres <<driven adapter>>
+  class JpaPublishers <<driven adapter>>
+}
+package "catalogue.adapter" {
+  class MockGenreClassifier <<driven adapter>>
+}
+
+BookViews <.down. BookController : renders
+GenreViews <.down. GenreController : renders
+PublisherViews <.down. PublisherController : renders
+BookController -down-> Catalogue
+GenreController -down-> Catalogue
+PublisherController -down-> Catalogue
+CatalogueService .up.|> Catalogue
+CatalogueService -down-> BookRepository
+CatalogueService -down-> GenreRepository
+CatalogueService -down-> PublisherRepository
+CatalogueService -down-> GenreClassifier
+GenreClassifier .right.> GenreSuggestion
+JpaBooks .up.|> BookRepository
+JpaGenres .up.|> GenreRepository
+JpaPublishers .up.|> PublisherRepository
+MockGenreClassifier .up.|> GenreClassifier
+
+legend bottom
+  The domain classes are in catalogue.puml.
+  JPA rows are kept in the storage adapter.
+  Solid arrows mean uses; hollow dashed arrows mean implements.
+endlegend
+@enduml

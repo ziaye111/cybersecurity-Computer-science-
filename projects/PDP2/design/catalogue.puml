@@ -1,0 +1,36 @@
+@startuml
+title Book catalogue - domain model
+set namespaceSeparator none
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+top to bottom direction
+package "catalogue.domain" <<application core>> {
+  class Book <<Model, Entity>> {
+    -id : Long
+    -title : String
+    -author : String
+    +rename(title)
+    +changeAuthor(author)
+  }
+  class Genre <<Model, Value Object>> {
+    +name : String
+  }
+  class Publisher <<Model, Entity>> {
+    +id : Long
+    +name : String
+    +address : String
+  }
+  Book "0..*" --> "0..1" Genre
+  Book "0..*" --> "0..1" Publisher
+}
+note bottom of Genre
+  The name defines equality.
+  A rename creates a new value
+  and updates the books using it.
+end note
+note bottom of Publisher
+  The ID stays when details change.
+  Many books can share a publisher.
+end note
+@enduml
