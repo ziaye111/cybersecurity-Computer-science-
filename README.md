@@ -8,8 +8,8 @@ I'm a computer science master's student at the University of Vienna. This reposi
 | --- | --- |
 | [ScopeGuard](https://github.com/ziaye111/scopeguard) | Python tool for basic HTTP header and TLS checks |
 | [Software projects](projects/) | Java software engineering coursework and design artifacts |
-| [Security labs](challenges/) | Notes and experiments from controlled security challenges |
-| [Fundamentals](fundamentals/) | Linux, networking, cryptography and scripting practice |
+| [Security labs](https://github.com/ziaye111/cybersecurity-labs) | Notes and experiments from controlled security challenges |
+| [Fundamentals](https://github.com/ziaye111/cs-fundamentals) | Linux, networking, cryptography and scripting practice |
 | [Coursework](assignments/) | Programming and computer science exercises |
 
 ## ScopeGuard
@@ -38,4 +38,4 @@ See [LICENSE](LICENSE).
 - [ScopeGuard](https://github.com/ziaye111/scopeguard): maintained security posture checker.
 - [Farm Management](https://github.com/ziaye111/farm-management): Django application and dedicated CI.
 
-Existing files and history remain here. University coursework and course challenge solutions have not been copied into new public repositories.
+Existing files and history remain here. The already-public challenges and fundamentals also have standalone public collections, as requested. University assignment and PDP2 files remain in this repository.
