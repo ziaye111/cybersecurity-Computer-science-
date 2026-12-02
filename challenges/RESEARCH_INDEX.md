@@ -7,7 +7,7 @@ A comprehensive map of fundamental security methodologies and applied cryptograp
 * [Ethereum Smart Contract Exploitation Portfolio](../challenges/blockchain/eth-smart-contracts.md)
 * [CryptoCommit: Linear Commitment Exploitation](../challenges/crypto/crypto-commit.md)
 * [BIP32 Hierarchical Deterministic Key Recovery](../challenges/crypto/crypto-wallet.md)
-* [AES-ECB Byte-at-a-Time Oracle Attack](../challenges/crypto/crypto-ecb.md)
+* [AES-ECB Byte-at-a-Time Oracle Attack](crypto_ecb/writeup.md)
 
 ## Core Security Foundations
 
