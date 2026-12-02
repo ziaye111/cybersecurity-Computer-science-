@@ -1,68 +1,45 @@
 # Farm Management
 
-This project is a beginner-friendly Django farm-management application built in phases.
+A Django learning application for farm records, crops, livestock, customers, suppliers, products, stock movements, purchases, sales, and expenses. It includes login, user roles, per-user list views, and a financial dashboard.
 
-## Requirements
+## Local setup
 
-- Python 3.12+
-- Django 6.1
-- SQLite for local development
-
-## Setup
-
-1. Create and activate a virtual environment:
-   ```bash
-   python -m venv .venv
-   # Windows PowerShell
-   .\.venv\Scripts\Activate.ps1
-   ```
-2. Install dependencies:
-   ```bash
-   python -m pip install --upgrade pip
-   python -m pip install django
-   ```
-3. Apply migrations:
-   ```bash
-   python manage.py migrate
-   ```
-4. Create a superuser:
-   ```bash
-   python manage.py createsuperuser
-   ```
-5. Run the development server:
-   ```bash
-   python manage.py runserver
-   ```
-
-## Login and access
-
-- Login page: /accounts/login/
-- Dashboard: /
-
-## Notes
-
-- Keep the database local during development.
-- Do not commit the virtual environment or the SQLite database.
-
-## Reproducible development setup
-
-Install the tested dependency with `python -m pip install -r requirements.txt` (Python 3.12+). Explicitly enable development settings before running the commands above:
+Requires Python 3.12 or newer. Tested with Python 3.13 and Django 6.1.4.
 
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 $env:DJANGO_DEBUG = 'true'
 python manage.py migrate
-python manage.py test
+python manage.py createsuperuser
 python manage.py runserver
 ```
 
-On Linux/macOS, use `export DJANGO_DEBUG=true`. Development mode uses a deliberately public development-only key; never use it for hosted data. Debug is disabled by default. Hosted environments must supply a strong, private `DJANGO_SECRET_KEY` and explicit `DJANGO_ALLOWED_HOSTS`. Secure cookies and HTTPS redirects are enabled outside development. Deployment still requires a reviewed HTTPS/web-server configuration and `python manage.py check --deploy`; this is not a production-ready release.
+On Linux/macOS, activate with `source .venv/bin/activate` and use `export DJANGO_DEBUG=true`.
 
-## Provenance and scope
+Login: `/accounts/login/`. Dashboard: `/`. Keep SQLite databases, virtual environments and `.env` files local.
+
+## Verification
+
+```bash
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test
+```
+
+The 38 existing tests passed locally and in GitHub Actions. CI runs system checks, migration consistency checks and tests on Python 3.13. No automated deployment is configured.
+
+## Security and limitations
+
+Debug is disabled by default. Local development requires the explicit opt-in above and uses a deliberately public development-only key. Hosted environments must supply a strong private `DJANGO_SECRET_KEY` and explicit `DJANGO_ALLOWED_HOSTS`. Secure cookies and HTTPS redirects are enabled outside development.
+
+This is not a production-ready release. The deployment check currently rejects the console email backend and warns about missing HSTS. A deployment needs a real email backend, a reviewed HTTPS/web-server configuration, backups and private secret management. Run `python manage.py check --deploy` against the actual hosting settings before release.
+
+Existing list views filter by creator. Model relationships need stronger ownership validation before adding untrusted write APIs or forms. Invoice totals are stored independently of line-item totals. These are review findings, not claims of complete security.
+
+## Provenance
 
 Extracted from the personal Farm Management project in [cybersecurity-Computer-science-](https://github.com/ziaye111/cybersecurity-Computer-science-/tree/main/projects/farm-management), source commit `976a952`, using Git subtree history. Original authors and dates are retained; commit hashes change because paths move to the repository root. University assignments and other projects are excluded. The source remains intact.
 
-The application currently provides login-protected list pages, per-user queries and a dashboard. It is a learning project. Model relationships need stronger ownership validation before adding untrusted write APIs or forms; money totals are stored independently of line-item totals. These are review findings, not claims of complete security.
-
-## Automated checks
-
-GitHub Actions runs Django system checks, migration consistency checks and the test suite. No automated deployment is configured.
+See [LEARNING_LOG.md](LEARNING_LOG.md) for the existing development record and [LICENSE](LICENSE) for the inherited project license.

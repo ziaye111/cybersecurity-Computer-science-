@@ -21,3 +21,9 @@ Reviewed 2 December 2026. This is a bounded source review, not a penetration tes
 ## CI and attribution
 
 ScopeGuard has a Python 3.11/3.12/3.13 test matrix. Farm Management has Python 3.13 Django checks, migration checks and tests. Neither repository has an automated deployment configured. New repository commits were pushed using the PC's existing Git authentication; GitHub resolves them to ziaye111. Profile edits and repository creation used the signed-in ziaye111 browser. Original author records and audit trails were retained.
+
+## Additional verification
+
+- `pip-audit -r requirements.txt` for Farm Management reported no known vulnerabilities in the resolved dependency set at review time. This result is time-dependent and does not establish application security.
+- Deployment check with debug disabled and an ephemeral test key: blocked by `mail.E001` (development console email backend), with `security.W004` (HSTS not configured). No production deployment was attempted.
+- Broad Python compilation found the one pre-existing Crypto ECB placeholder listed above. ScopeGuard, its tests, Farm Management and the remaining checked Python lab/fundamental files compiled successfully.
