@@ -7,15 +7,15 @@ I'm a computer science master's student at the University of Vienna. This portfo
 | Project | What it does |
 | --- | --- |
 | [ScopeGuard](https://github.com/ziaye111/scopeguard) | Checks HTTP security headers and basic TLS connectivity for systems the user has permission to assess. The standalone repository includes CLI examples and unit tests. |
-| [Farm Management](https://github.com/ziaye111/farm-management) | Tracks farm operations, inventory, sales and expenses in Django. The standalone repository includes local setup instructions and automated tests. |
 | [SSS Motorsports](projects/sss-motorsports/) | A Django workshop website with photos, selected customer reviews, opening hours and directions. [Open the preview](https://rainbow-vacherin-ffd4d0.netlify.app/). |
+| [Farm Management](https://github.com/ziaye111/farm-management) | Tracks farm operations, inventory, sales and expenses in Django. The standalone repository includes local setup instructions and automated tests. |
 
 ## Coursework and notes
 
+- [Cybersecurity labs](https://github.com/ziaye111/cybersecurity-labs) documents experiments in controlled environments.
 - [Software engineering projects](projects/) include Java coursework and design artifacts alongside my personal applications.
 - [Programming assignments](assignments/) collect computer science exercises.
 - [Computer science fundamentals](https://github.com/ziaye111/cs-fundamentals) covers Linux, networking, cryptography and scripting.
-- [Cybersecurity labs](https://github.com/ziaye111/cybersecurity-labs) documents experiments in controlled environments.
 
 ## Working with this repository
 
