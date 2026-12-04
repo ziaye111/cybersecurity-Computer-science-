@@ -1,10 +1,21 @@
-# Software projects
+# Projects
 
-Two projects exploring different parts of application development.
+## Development
 
-| Project | Stack | Focus |
+| Project | Stack | What to explore |
 | --- | --- | --- |
-| [Book catalogue (PDP2)](PDP2/) | Java, Spring MVC, JPA, PostgreSQL | University coursework: domain modelling and ports and adapters |
-| [Farm management](farm-management/) | Python, Django, SQLite | Learning web development and database-backed applications |
+| [Farm Management](https://github.com/ziaye111/farm-management) | Python, Django, SQLite | Follow stock movements, purchases and sales through the dashboard. The project includes setup instructions and tests. |
+| [SSS Motorsports](sss-motorsports/) | Django, JavaScript, CSS | Browse workshop photos, filter customer reviews and get directions. [Website preview](https://rainbow-vacherin-ffd4d0.netlify.app/) |
+| [Book Catalogue](PDP2/) | Java, Spring MVC, JPA, PostgreSQL | Explore domain modelling and ports and adapters in a university project. |
 
-See each project's README for setup instructions and limitations. These are learning projects, not production deployments.
+## Security
+
+[ScopeGuard](https://github.com/ziaye111/scopeguard) is a Python command-line tool that checks HTTP headers and TLS connectivity on authorized sites. [Cybersecurity Labs](https://github.com/ziaye111/cybersecurity-labs) contains my write-ups from controlled exercises.
+
+## Networking
+
+My [networking notes](https://github.com/ziaye111/cs-fundamentals/tree/main/network) are the starting point for network fundamentals. ScopeGuard provides an example of how a Python application observes HTTPS connections.
+
+## Learning
+
+[CS Fundamentals](https://github.com/ziaye111/cs-fundamentals) collects Linux, cryptography and scripting exercises. My [programming assignments](../assignments/) and Book Catalogue coursework show how I apply these concepts in code.
