@@ -1,41 +1,24 @@
 # Computer Science & Cybersecurity
 
-I'm a computer science master's student at the University of Vienna. This repository brings together my coursework, security labs and personal technical experiments. I'm particularly interested in Linux, network security and secure software design.
+I'm a computer science master's student at the University of Vienna. This portfolio brings together my personal software projects, coursework and notes on Linux, networking and secure software design.
 
-## Selected work
+## Projects
 
-| Area | What you'll find |
+| Project | What it does |
 | --- | --- |
-| [ScopeGuard](https://github.com/ziaye111/scopeguard) | Python tool for basic HTTP header and TLS checks |
-| [Software projects](projects/) | Java software engineering coursework and design artifacts |
-| [Security labs](https://github.com/ziaye111/cybersecurity-labs) | Notes and experiments from controlled security challenges |
-| [Fundamentals](https://github.com/ziaye111/cs-fundamentals) | Linux, networking, cryptography and scripting practice |
-| [Coursework](assignments/) | Programming and computer science exercises |
+| [ScopeGuard](https://github.com/ziaye111/scopeguard) | Checks HTTP security headers and basic TLS connectivity for systems the user has permission to assess. The standalone repository includes CLI examples and unit tests. |
+| [Farm Management](https://github.com/ziaye111/farm-management) | Tracks farm operations, inventory, sales and expenses in Django. The standalone repository includes local setup instructions and automated tests. |
+| [SSS Motorsports](projects/sss-motorsports/) | A Django workshop website with photos, selected customer reviews, opening hours and directions. [Open the preview](https://rainbow-vacherin-ffd4d0.netlify.app/). |
 
-## ScopeGuard
+## Coursework and notes
 
-ScopeGuard is a small, read-only security posture checker. It examines HTTP security headers, transport choice and basic TLS connectivity. Use it only on systems you own or have explicit permission to assess.
+- [Software engineering projects](projects/) include Java coursework and design artifacts alongside my personal applications.
+- [Programming assignments](assignments/) collect computer science exercises.
+- [Computer science fundamentals](https://github.com/ziaye111/cs-fundamentals) covers Linux, networking, cryptography and scripting.
+- [Cybersecurity labs](https://github.com/ziaye111/cybersecurity-labs) documents experiments in controlled environments.
 
-```bash
-python -m scopeguard https://example.com --i-have-authorization
-python -m scopeguard https://example.com --i-have-authorization --json
-```
+## Working with this repository
 
-See the [tests](tests/), [security policy](SECURITY.md) and [contribution guide](CONTRIBUTING.md) for supporting material.
+For ScopeGuard development, start with the standalone project linked above. This portfolio also retains the [tests](tests/), [security policy](SECURITY.md) and [contribution guide](CONTRIBUTING.md).
 
-## Current focus
-
-I'm working on improving my programming foundations, understanding how systems behave, and connecting security concepts with practical software development. This is a learning portfolio rather than a collection of production-ready tools.
-
-Coursework and lab material should only be reused in accordance with the relevant course rules. Security experiments belong in authorized environments.
-
-## License
-
-See [LICENSE](LICENSE).
-
-## Standalone personal projects
-
-- [ScopeGuard](https://github.com/ziaye111/scopeguard): maintained security posture checker.
-- [Farm Management](https://github.com/ziaye111/farm-management): Django application and dedicated CI.
-
-Existing files and history remain here. The already-public challenges and fundamentals also have standalone public collections, as requested. University assignment and PDP2 files remain in this repository.
+Use coursework in accordance with the relevant course rules and run security experiments only in authorized environments. See the [license](LICENSE) for reuse terms.
